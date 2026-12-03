@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add the `compose-review` CLI (`check <path> [--format json|md] [--min-severity ...]`) with rules SK068-R01..R08, exit codes 0/1/2, a Lite agent skill with an awk scanner and a Pro pack.
 - Initial project structure from the factory utility template.

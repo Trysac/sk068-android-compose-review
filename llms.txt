@@ -1,16 +1,14 @@
 # android-compose-review
 
-> Review Jetpack Compose code: recomposition, state hoisting, side effects, lifecycle-aware collection, lazy lists and accessibility. Use on .kt composables and ViewModels Kotlin library `io.github.trysac:android-compose-review`, package
-> `io.github.trysac.android_compose_review`, MIT licensed, Kotlin 2 on Java >= 21, standard library only.
+> Deterministic reviewer for Jetpack Compose `.kt` sources: rules SK068-R01 to R08, JSON and Markdown reports, exit codes 0, 1 and 2. Kotlin library and command line `io.github.trysac:android-compose-review`, package `io.github.trysac.android_compose_review`, MIT licensed, Kotlin 2 on Java >= 21, standard library only.
 
 ## Docs
 
 - [README](README.md): problem, install, usage example
-- [AGENTS](AGENTS.md): commands, folder map, conventions, limits
-- [Architecture](docs/ARCHITECTURE.md): shape of the library and its public API
+- [Architecture](docs/ARCHITECTURE.md): shape of the tool and its public API
 - [Testing](docs/TESTING.md): how to run and extend the tests
+- [Security](docs/SECURITY.md): threat model and limits
 
 ## Optional
 
 - [Stack](docs/STACK.md): tools used and discarded
-- [Changelog](CHANGELOG.md): release history

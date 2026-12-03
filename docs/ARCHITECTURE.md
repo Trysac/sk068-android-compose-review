@@ -2,28 +2,27 @@
 
 ## Purpose
 
-`io.github.trysac:android-compose-review` is a small, dependency-free Kotlin library: Review Jetpack Compose code: recomposition, state hoisting, side effects, lifecycle-aware collection, lazy lists and accessibility. Use on .kt composables and ViewModels
+`io.github.trysac:android-compose-review` is a Kotlin command line tool with no dependencies beyond the standard library. It reviews Jetpack Compose sources for recomposition, state hoisting, side effects, lifecycle-aware collection, lazy lists and accessibility.
 
 ## Shape
 
 ```text
-caller code --> package io.github.trysac.android_compose_review (src/main/kotlin)
-                    |
-                    +-- objects and top-level functions that are pure; no I/O, no global mutable state
-                    +-- internal or private helpers (optional)
+compose-review check <path>
+  SourceFinder  -> reads .kt files (limits applied)
+  Sanitizer     -> blanks comments, strings, char literals, import/package lines
+  ComposableParser -> finds @Composable functions with bracket matching
+  ComposableRules (R01, R02, R05, R06), CallRules (R03, R04, R07, R08)
+  Analyzer      -> sorts and de-duplicates findings
+  Report        -> renders JSON or Markdown
 ```
 
-- **Public API**: every public declaration of the package. `internal` and `private` declarations
-  may change without a major version.
-- **Errors**: invalid input throws an `IllegalArgumentException` subclass of the library (such as
-  `BlankInputException`) documented with `@throws`. The library never prints or exits.
-- **Side effects**: none. If a feature needs I/O, accept an `InputStream`, a `Reader` or a small
-  interface instead of opening resources, and record the choice in an ADR.
+- **Public API**: `Cli`, `Analyzer`, `Report`, `Format`, `Severity`, `Rule`, `Finding`, `ErrorCode`, `ComposeReviewException`, and the `main` entry point.
+- **Errors**: invalid input throws `ComposeReviewException` with a stable `code`; the command line maps it to exit code 2 and prints to standard error.
+- **Side effects**: reading the input path and writing the report only.
 
 ## Quality contract
 
-`scripts/Check.java` is the single definition of the gates; `fabrica.json` tells the factory and CI
-how to run it. See [TESTING.md](TESTING.md).
+`scripts/Check.java` is the single definition of the gates. See [TESTING.md](TESTING.md).
 
 ## Decisions
 

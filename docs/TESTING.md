@@ -4,31 +4,24 @@
 
 ```sh
 java scripts/Gradle.java test   # JUnit 5 and jqwik tests
-java scripts/Check.java         # every gate, as CI and the factory run it
+java scripts/Check.java         # every gate
 ```
+
+## Test files
+
+- `AnalyzerTest.kt`: one positive and one negative fixture per rule, comment and string neighbours, lazy list variants, effect detection, modifier exemptions, image descriptions, click target sizes and unbalanced input.
+- `CliTest.kt`: end-to-end runs over temporary folders: exit codes 0, 1 and 2, Markdown and JSON output, `--min-severity`, usage errors, build-folder skipping, unreadable and oversized files, and the file count limit.
+- `ReportTest.kt`: JSON escaping, empty reports, Markdown grouping and value parsers.
+- `PropertiesTest.kt`: jqwik properties of the sanitizer (length and line breaks preserved) and of the analyzer (determinism, sorted output, no exceptions on arbitrary text).
+- `DocsTest.kt`: checks of the README sections and line limit, the documented files, the Lite skill `Use when` clause and the `--format` parsing.
+- `Samples.kt`: inert sample sources (never executed) shared by the tests.
 
 ## Policy
 
-- Line coverage of the library (measured by Kover) must stay at or above 80 %; the gate fails
-  below it.
-- Tests exercise the public API. They assert every observable effect: returned values, thrown
-  exceptions (`assertThrows<T>`) and their messages.
-- Property tests (jqwik `@Property`) state invariants such as idempotence or round trips.
-- Each bug fix starts with a failing test that reproduces it.
+- Tests exercise the public API and assert returned values, exit codes and exception codes.
+- Property tests state invariants.
 - Tests are deterministic: no network, no wall clock, no dependence on test order.
-
-## Tiers
-
-- Local tier (every gate run, coverage measured here): unit and property tests, plus conformance
-  on small fixtures kept in the repository.
-- CI tier: conformance that needs an external tool or a download. Tag the test class or function
-  with `@Tag("conformance")`; the Gradle test task excludes the tag unless `FABRICA_CI=1`, while
-  the lint gate always compiles it. The CI `conformance` job sets `FABRICA_CI=1` and runs the full
-  suite. Tools are installed by the optional `ci/conformance-setup.sh` (bash, CI only; verify every
-  download against a pinned SHA-256), and tests skip cleanly (`Assumptions.assumeTrue`) when their
-  tool is missing.
 
 ## Layout
 
-Tests live in `src/test/kotlin/` in the library's package, one `*Test.kt` class per area.
-Fixtures and golden files go in `src/test/resources/fixtures/`.
+Tests live in `src/test/kotlin/` in the library's package.

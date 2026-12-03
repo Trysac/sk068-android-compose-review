@@ -2,25 +2,24 @@
 
 ## Threat model
 
-`io.github.trysac:android-compose-review` is a pure library without I/O. The main risks are:
+`io.github.trysac:android-compose-review` reads `.kt` files from a path given on the command line and writes a report. It does not compile or execute the analysed code, uses no network and reads no environment variables.
 
-- **Supply chain**: a compromised dependency, Gradle plugin or CI action. Mitigation: standard
-  library only, every plugin and dependency pinned to an exact version in `build.gradle.kts`,
-  every resolved configuration locked in `gradle.lockfile`, the Gradle distribution pinned by its
-  SHA-256, OSV-Scanner over the locked library dependencies and over the whole lockfile in the
-  gates, Dependabot weekly updates, actions pinned by commit SHA, minimal workflow permissions.
-- **Leaked secrets**: tokens committed by mistake. Mitigation: `gitleaks` runs in the local gates
-  and in CI; `.env` files are git-ignored.
-- **Insecure code**: command injection, unsafe deserialization, disabled TLS verification.
-  Mitigation: detekt and the Kotlin compiler with warnings as errors, and the factory's Semgrep
-  rules (`.semgrep/factory-rules.yml`, `nosemgrep` ignored); fix the code instead of silencing it.
-- **Untrusted input**: callers may pass hostile strings. Mitigation: validate input and throw
-  explicit, documented exceptions; never deserialize untrusted bytes with `ObjectInputStream`;
-  never start a shell with untrusted data.
+Defended:
+
+- **Analysed code is never executed**: the analyzer is textual with its own tokenizer.
+- **Resource limits**: at most 5000 `.kt` files, at most 1 MiB per file, folder depth 32; symbolic links are not followed when testing for regular files; folders named `build`, `.git` and `.gradle` are skipped.
+- **Bounded error text**: messages echo at most 80 characters of input.
+- **Deterministic output**: findings are sorted and de-duplicated, so reports are byte-identical across runs.
+
+Not defended:
+
+- **Heuristic limits**: rules are line and bracket level; they do not resolve types, so false positives and false negatives are possible.
+- **Untrusted large inputs**: within the limits, a hostile file can still cost CPU time in the regular-expression and bracket scans.
+- **Non-UTF-8 files**: a file that is not valid UTF-8 is reported as an input error, not decoded lossily.
+- **Supply chain**: the build depends on Gradle plugins and the Kotlin standard library; they are pinned to exact versions and locked in `gradle.lockfile`, and OSV-Scanner checks the locked dependencies.
 
 ## Publishing
 
-Releases are git tags; publishing to Maven Central needs a namespace account and a signing key,
-which are never stored in the repository.
+Releases are git tags; publishing to Maven Central needs a namespace account and a signing key, which are never stored in the repository.
 
 To report a vulnerability, see [SECURITY.md](../SECURITY.md).
