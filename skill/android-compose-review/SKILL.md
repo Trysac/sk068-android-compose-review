@@ -1,6 +1,8 @@
 ---
 name: android-compose-review
 description: "Review Jetpack Compose code: recomposition, state hoisting, side effects, lifecycle-aware collection, lazy lists and accessibility. Use on .kt composables and ViewModels. Use when reviewing Jetpack Compose composables and ViewModels in .kt files."
+metadata:
+  version: "1.0.0"
 ---
 
 # android-compose-review (Lite)
@@ -14,6 +16,14 @@ scanner is line-based and heuristic: it never compiles anything and needs no oth
 - UI that flickers or recomposes without stopping.
 - A slow `LazyColumn`.
 - A review of a `ViewModel` and its state.
+
+## When NOT to use
+
+- XML View-based Android UI: the rules target Compose.
+- Kotlin server code: use kotlin-server.
+- Store submission checks: use mobile-store-release-gate.
+- iOS or Flutter apps: use swiftui-ios-review or flutter-app-review.
+- Runtime performance profiling: use Android Studio profilers or Macrobenchmark; this review is static.
 
 ## Agent flow
 
