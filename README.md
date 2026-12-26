@@ -14,6 +14,18 @@ java scripts/Gradle.java classes
 
 The entry point is `io.github.trysac.android_compose_review.MainKt`. Put `build/classes/kotlin/main` and the `kotlin-stdlib` jar (from your Gradle cache; `KOTLIN_STDLIB` below) on the classpath. Use `;` instead of `:` on Windows.
 
+## Use it in an agent
+
+The skill is the folder `skill/android-compose-review/`. Copy it to where your agent looks for skills; for Claude Code:
+
+```sh
+git clone --depth 1 https://github.com/Trysac/sk068-android-compose-review.git
+mkdir -p ~/.claude/skills
+cp -r sk068-android-compose-review/skill/android-compose-review ~/.claude/skills/
+```
+
+Start a new session and ask for the task ("Review this Compose screen.") or call it by name: `/android-compose-review`.
+
 ## Usage
 
 ```sh
